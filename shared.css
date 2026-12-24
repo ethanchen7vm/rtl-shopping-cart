@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    16px/1.55 'Segoe UI',
+    Tahoma,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+button:hover {
+  filter: brightness(0.91);
+  text-decoration: underline;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #dc8025;
+  outline-offset: 2px;
+}
+main,
+.lab,
+.line {
+  margin: auto;
+}
+main,
+.lab {
+  max-width: 1200px;
+  padding: 0 4%;
+}
+.lab,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.lab {
+  padding-block: 11px;
+  color: var(--soft);
+  font-size: 13px;
+  border-bottom: 1px solid #8d9d9e44;
+}
+.lab button {
+  border: 1px solid #82969966;
+  padding: 6px 12px;
+}
+.lab span {
+  margin-inline-end: auto;
+}
+.line h2 {
+  margin: 0;
+}
+.primary {
+  background: var(--tone);
+  color: white;
+  padding: 11px 19px;
+}
+dialog {
+  color: inherit;
+  border: none;
+  padding: 23px;
+  border-radius: 20px;
+  width: min(460px, 94%);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #07172470;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.close {
+  background: #edf1f3;
+  line-height: 1;
+  font-size: 22px;
+}
+small {
+  color: var(--soft);
+  font-size: 13px;
+  display: block;
+}
+bdi {
+  unicode-bidi: isolate;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.3;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 17px;
+}
+@media (max-width: 520px) {
+  body {
+    font-size: 14px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .lab {
+    font-size: 12px;
+  }
+  .lab button {
+    padding: 6px 9px;
+  }
+  .primary {
+    padding: 10px 13px;
+  }
+}
+
+.demo-note {
+  background: #fff0d6;
+  color: #693718;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 8px;
+}
+dialog :focus-visible {
+  outline: 3px solid #985216;
+  outline-offset: 1px;
+}
+@media (max-width: 380px) {
+  .lab {
+    flex-wrap: wrap;
+  }
+  .lab span {
+    max-width: 38%;
+  }
+  .lab button {
+    font-size: 12px;
+  }
+}

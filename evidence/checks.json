@@ -1,0 +1,24 @@
+{
+  "project": "rtl-shopping-cart",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "English catalog · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Arabic catalog · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Cart after switch · reproduced reset at 390",
+    "Cart after switch · subtotal retained at 390",
+    "Favorite retained at 390",
+    "Removing watch restores starting total at 390",
+    "Cart after switch · reproduced reset at 1440",
+    "Cart after switch · subtotal retained at 1440",
+    "Favorite retained at 1440",
+    "Removing watch restores starting total at 1440"
+  ],
+  "captures": [
+    "overview",
+    "mobile",
+    "before",
+    "after"
+  ]
+}

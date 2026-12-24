@@ -1,0 +1,23 @@
+{
+  "name": "rtl-shopping-cart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keep quantities, totals and focus intact when a React storefront switches between English and Arabic.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "vite build --base=./",
+    "start": "node serve.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "6.4.6"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
