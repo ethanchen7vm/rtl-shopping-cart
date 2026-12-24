@@ -160,3 +160,37 @@ dialog :focus-visible {
     font-size: 12px;
   }
 }
+
+.case-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.case-notes a {
+  color: inherit;
+  padding-block: 9px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.case-notes a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+footer {
+  max-width: 1200px;
+  padding: 12px 4% 20px;
+  margin: 24px auto 0;
+  border-top: 1px solid #82969966;
+}
+@media (max-width: 390px) {
+  .lab {
+    flex-wrap: wrap;
+  }
+  .lab span {
+    font-size: 12px;
+  }
+}

@@ -13,12 +13,16 @@
     "Cart after switch · reproduced reset at 1440",
     "Cart after switch · subtotal retained at 1440",
     "Favorite retained at 1440",
-    "Removing watch restores starting total at 1440"
+    "Removing watch restores starting total at 1440",
+    "Nine watches hit the quantity limit without losing the two original products"
   ],
   "captures": [
     "overview",
+    "arabic",
     "mobile",
     "before",
-    "after"
+    "added",
+    "after",
+    "review"
   ]
 }

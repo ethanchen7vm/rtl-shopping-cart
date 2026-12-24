@@ -35,6 +35,23 @@ export function mount(App) {
           </p>
         )}
         <App key={baseline ? lang + rev : rev} ar={ar} t={t} />
+        <footer>
+          <nav className="case-notes" aria-label={t('Project links', 'روابط المشروع')}>
+            <a
+              data-study
+              href={
+                ar
+                  ? 'https://ethanchen7vm.github.io/ethanchen7vm/ar/rtl-shopping-cart/'
+                  : 'https://ethanchen7vm.github.io/ethanchen7vm/rtl-shopping-cart/'
+              }
+            >
+              {t('Walkthrough', 'شرح الخطوات')} ↗
+            </a>
+            <a data-repo href="https://github.com/ethanchen7vm/rtl-shopping-cart">
+              {t('Code and tests', 'الشيفرة والاختبارات')} ↗
+            </a>
+          </nav>
+        </footer>
       </>
     )
   }

@@ -113,8 +113,13 @@ try {
   await visit('?lang=en')
   await layout('English catalog')
   await shot('overview')
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/rtl-shopping-cart/',
+  )
   await click('#lang')
   await layout('Arabic catalog')
+  await shot('arabic')
   for (const w of [390, 1440]) {
     await viewport(w)
     for (const baseline of [true, false]) {
@@ -123,6 +128,7 @@ try {
       await $('.add').first().click()
       await $('dialog').waitFor()
       assert.match(await txt('.total'), /3,437\.00/)
+      if (!baseline && w === 1440) await shot('added')
       await page.keyboard.press('Escape')
       await $('dialog').waitFor({ state: 'hidden' })
       if (w === 1440)
@@ -146,6 +152,12 @@ try {
       if (w === 1440) await shot(baseline ? 'before' : 'after')
       if (!baseline) {
         if (w === 390) await shot('mobile')
+        if (w === 1440) {
+          await click('.full')
+          await wait('dialog', 'للعرض')
+          await shot('review')
+          await click('.full')
+        }
         test(
           (await $('.heart').first().getAttribute('aria-pressed')) === 'true',
           'Favorite retained at ' + w,
@@ -164,6 +176,30 @@ try {
       }
     }
   }
+
+  await visit('?lang=en')
+  await $('.add').first().click()
+  for (let j = 0; j < 8; j++) await $('button[aria-label="Increase"]').first().click()
+  assert.ok(await $('button[aria-label="Increase"]').first().isDisabled())
+  test(
+    (await txt('.total')).includes('18,229.00'),
+    'Nine watches hit the quantity limit without losing the two original products',
+  )
+  await page.keyboard.press('Escape')
+  await click('#reset')
+  await click('#bag')
+  assert.match(await txt('.total'), /1,588\.00/)
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {
