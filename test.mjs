@@ -50,6 +50,8 @@ try {
   })
   const page = await context.newPage()
   page.setDefaultTimeout(online ? 30000 : 6500)
+  // Cold loads on Pages may wait for multiple bundles. Keep action assertions independent.
+  if (online) page.setDefaultNavigationTimeout(120000)
   page.on('pageerror', (error) => problems.add(error.message))
   page.on('response', (res) => {
     if (res.status() >= 400 && !res.url().endsWith('/api'))
