@@ -95,6 +95,10 @@ The inventory and vector product illustrations are fixtures. Reset or reload sta
 
 This is an independent VerisMetric example with synthetic data. Please use sample inputs.
 
+## Test the cart across layouts
+
+After adding the watch, close the drawer with Escape and check where focus returns. Switch languages, reopen the cart and compare the item count and total. The [bilingual UI test cases](https://verismetric.com/case-studies/rtl-validation/) show how to repeat these checks at different screen widths and which parts of a layout should stay in place.
+
 ---
 
 **Keep exploring**　[Invoice Desk · Find the fifth invoice in either language](https://ethanchen7vm.github.io/ethanchen7vm/rtl-invoice-desk/)　 ·　 [PulseBoard · Recover a save after the connection drops](https://ethanchen7vm.github.io/ethanchen7vm/resilient-workspace/)
